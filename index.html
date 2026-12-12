@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASCII LAB — 图片转矢量字符画</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="description" content="上传图片或像素画，五种风格实时预览，调参后导出可编辑的 SVG 与高清 PNG。所有处理都在浏览器本地完成。" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">ASCII</span><span class="brand-sub">LAB</span>
+          <span class="brand-tag">矢量字符画工作台</span>
+        </div>
+        <div class="actions">
+          <button id="btn-sample" class="btn ghost" type="button">示例图</button>
+          <label class="btn ghost">
+            上传图片
+            <input id="file" type="file" accept="image/*" hidden />
+          </label>
+          <button id="btn-svg" class="btn" type="button">下载 SVG</button>
+          <button id="btn-png" class="btn primary" type="button">下载 PNG</button>
+        </div>
+      </header>
+      <div class="workspace">
+        <aside id="panel" class="panel" aria-label="参数面板"></aside>
+        <main class="stage-wrap">
+          <div id="stage" class="stage">
+            <div id="canvas-wrap" class="canvas-wrap">
+              <div id="preview" class="preview"></div>
+            </div>
+            <div id="drop" class="drop">
+              <div class="drop-inner">
+                <div class="drop-kicker">DROP / PASTE / PICK</div>
+                <h1>把图片变成<br /><em>矢量字符画</em></h1>
+                <p>拖入一张图片，或直接 Ctrl+V 粘贴。<br />所有处理都在浏览器本地完成，图片不会上传。</p>
+                <div class="drop-actions">
+                  <label class="btn primary">
+                    选择图片
+                    <input id="file2" type="file" accept="image/*" hidden />
+                  </label>
+                  <button id="btn-sample2" class="btn" type="button">先看示例</button>
+                </div>
+                <p class="drop-note">支持 JPG / PNG / WebP / GIF 首帧 / 像素画（自动像素化）。<br />白底图片可一键抠除。</p>
+              </div>
+            </div>
+          </div>
+          <div class="statusbar">
+            <div id="hud" class="hud">等待图片</div>
+            <div class="zoom">
+              <button id="zoom-out" class="icon-btn" type="button" title="缩小">−</button>
+              <button id="zoom-fit" class="icon-btn" type="button" title="适应窗口">适应</button>
+              <button id="zoom-in" class="icon-btn" type="button" title="放大">+</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
